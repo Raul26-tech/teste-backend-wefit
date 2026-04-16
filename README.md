@@ -68,22 +68,7 @@ Responsabilidades:
 
 ## Variaveis de ambiente
 
-Arquivo `.env`:
-
-```env
-# BACKEND
-PORT=3333
-
-# DATABASE
-MYSQLDB_HOST=localhost
-MYSQLDB_USER=root
-MYSQLDB_PASSWORD=senha_root_123
-MYSQLDB_PORT=3307
-MYSQLDB_DATABASE=wefit
-```
-
-Observacao:
-- ao rodar com Docker Compose, o servico `backend` sobrescreve host/porta do banco para `mysqldb:3306` automaticamente.
+As variaveis devem ser configuradas apenas localmente no arquivo `.env` e nao devem ser publicadas no repositorio.
 
 ## Como rodar o projeto
 
