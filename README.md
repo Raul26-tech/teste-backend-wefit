@@ -37,7 +37,7 @@ src/
       connection-db.ts
       run-migrations.ts
       migrations/
-        001_create_table_users.sql
+        001_create_table_registrations.sql
     errors/
       AppError.ts
       BadRequest.ts
@@ -155,6 +155,26 @@ executa o runner que:
 - aplica arquivos `.sql` em ordem alfabetica,
 - nao reaplica migrations ja executadas.
 
+## Testes
+
+Os testes unitarios usam apenas recursos nativos do Node (`node:test` + `assert`) com dados mockados.
+
+Rodar testes:
+
+```bash
+npm test
+```
+
+Rodar validacao de tipos dos testes:
+
+```bash
+npm run test:typecheck
+```
+
+Observacoes:
+- os testes nao dependem de banco de dados real;
+- os testes rodam de forma separada da aplicacao (`npm start` nao executa testes automaticamente).
+
 ## Endpoint principal
 
 ### `POST /registrations`
@@ -187,3 +207,5 @@ Exemplo de payload:
 - `npm start`: sobe API em modo desenvolvimento com `ts-node-dev`.
 - `npm run start:docker`: comando de start usado no container.
 - `npm run migrate`: executa migrations SQL.
+- `npm test`: executa os testes unitarios.
+- `npm run test:typecheck`: valida a tipagem dos arquivos de teste.

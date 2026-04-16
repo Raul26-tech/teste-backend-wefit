@@ -50,7 +50,7 @@ export class RegistrationRepository implements IRegistrationRepository {
         id,
         data.profileType,
         data.cnpj ?? null,
-        data.responsibleCpf,
+        data.responsibleCpf ?? null,
         data.name,
         data.cellphone,
         data.phone ?? null,

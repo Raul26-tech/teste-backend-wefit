@@ -25,14 +25,16 @@ export const createRegistrationSchema = z
         })
         .optional(),
     ),
-    responsibleCpf: z.preprocess(
-      normalizeDigits,
-      z
-        .string({ required_error: "CPF do responsável é obrigatório" })
-        .refine((value) => value.length === 11 && validateCpfCnpj(value), {
-          message: "CPF do responsável inválido",
-        }),
-    ),
+    responsibleCpf: z
+      .preprocess(
+        normalizeDigits,
+        z
+          .string({ required_error: "CPF do responsável é obrigatório" })
+          .refine((value) => value.length === 11 && validateCpfCnpj(value), {
+            message: "CPF do responsável inválido",
+          }),
+      )
+      .optional(),
     name: z.preprocess(
       normalizeTrim,
       z
