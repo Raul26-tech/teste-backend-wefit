@@ -16,6 +16,13 @@ API de cadastro desenvolvida em Node.js + TypeScript, com foco em:
 - Zod
 - Docker e Docker Compose
 
+## Pre-requisitos
+
+- Node.js 20+
+- npm 9+
+- Docker
+- Docker Compose
+
 ## Arquitetura do projeto
 
 Estrutura atual:
@@ -77,6 +84,11 @@ cp .env-exemple .env
 ```
 
 Depois, preencha o `.env` seguindo exatamente a mesma estrutura/chaves definidas no `.env-exemple`.
+
+Observacoes importantes:
+- execucao com Docker: o `docker-compose.yml` sobrescreve `MYSQLDB_HOST` para `mysqldb` e `MYSQLDB_PORT` para `3306` dentro do container da API.
+- execucao local (fora do container): a API usa os valores do `.env` (ex.: `MYSQLDB_HOST=localhost` e `MYSQLDB_PORT=3306`).
+- se a porta `3306` estiver ocupada na sua maquina, altere apenas o `MYSQLDB_PORT` no `.env` (ex.: `3307`).
 
 ## Como rodar o projeto
 
