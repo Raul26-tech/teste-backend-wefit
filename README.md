@@ -68,7 +68,15 @@ Responsabilidades:
 
 ## Variaveis de ambiente
 
-As variaveis devem ser configuradas apenas localmente no arquivo `.env` e nao devem ser publicadas no repositorio.
+As variaveis devem ser configuradas apenas localmente no arquivo `.env`.
+
+Use o arquivo `.env-exemple` como padrao:
+
+```bash
+cp .env-exemple .env
+```
+
+Depois, preencha o `.env` seguindo exatamente a mesma estrutura/chaves definidas no `.env-exemple`.
 
 ## Como rodar o projeto
 
