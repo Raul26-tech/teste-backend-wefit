@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "es5",
+    "module": "commonjs",
+    "outDir": "./dist",
+    "strict": true,
+    "strictPropertyInitialization": false,
+    "allowJs": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+
+    "emitDecoratorMetadata": true,
+
+    "experimentalDecorators": true
+  }
+}

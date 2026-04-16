@@ -1,0 +1,39 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: ./.env
+    environment:
+      - MYSQLDB_HOST=mysqldb
+      - MYSQLDB_PORT=3306
+      - PORT=3333
+    depends_on:
+      mysqldb:
+        condition: service_healthy
+    ports:
+      - 3333:3333
+    volumes:
+      - ./:/app
+      - /app/node_modules
+
+  mysqldb:
+    platform: linux/x86_64
+    image: mysql:5.6
+    restart: unless-stopped
+    env_file: ./.env
+    environment:
+      - MYSQL_ROOT_PASSWORD=$MYSQLDB_PASSWORD
+      - MYSQL_ROOT_HOST=%
+      - MYSQL_DATABASE=$MYSQLDB_DATABASE
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
+    ports:
+      - $MYSQLDB_PORT:3306
+    volumes:
+      - ./data/:/var/lib/mysql

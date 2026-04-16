@@ -1,0 +1,9 @@
+.env
+/node_modules
+
+# Custom
+.vscode
+.~lock.*
+*.lock
+temp
+data
